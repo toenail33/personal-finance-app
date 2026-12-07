@@ -8,7 +8,6 @@ class TransactionType(Enum):
 
 
 class Category:
-    """Категория доходов или расходов."""
 
     def __init__(self, name, type):
         self.name = name
@@ -19,7 +18,6 @@ class Category:
 
 
 class Transaction:
-    """Финансовая операция: сумма, категория, дата, описание."""
 
     def __init__(self, amount, category, date, description=""):
         self.amount = amount
@@ -35,7 +33,6 @@ class Transaction:
 
 
 class FinanceManager:
-    """Управление операциями и файловыми операциями (CSV)."""
 
     HEADER = ['Amount', 'Category', 'Type', 'Date', 'Description']
 
@@ -68,7 +65,6 @@ class FinanceManager:
         return income - expenses
 
     def get_totals(self):
-        """Возвращает кортеж (сумма доходов, сумма расходов)."""
         income = sum(t.amount for t in self.transactions
                      if t.category.type == TransactionType.INCOME)
         expenses = sum(t.amount for t in self.transactions
